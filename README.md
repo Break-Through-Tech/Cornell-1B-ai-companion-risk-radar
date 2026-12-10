@@ -8,12 +8,12 @@ Break Through Tech AI Studio — Fall 2026
 
 | Name | GitHub Handle | Contribution |
 |---|---|---|
-| David Adeleye | @floatz419 | Data cleaning, exploratory data analysis, and dataset documentation |
-| Lynda Vasquez Peláez | @lyndaregina | Model evaluation, performance analysis, and results interpretation |
-| Tammy Ho | @tammiecodes | Data labeling, data preprocessing |
-| Subah Rahman | @subahr2 | Presentation creation, documentation |
-| Coral Fragoso Herrera | @coralfragoso | Data exploration, visualization, and project coordination |
-| John Jahn | @jjahn-source | Code book creation, data interpretation |
+| David Adeleye | [@floatz419](https://github.com/floatz419) | Data cleaning, exploratory data analysis, and dataset documentation |
+| Lynda Vasquez Peláez | [@lyndaregina](https://github.com/lyndaregina) | Model evaluation, performance analysis, and results interpretation |
+| Tammy Ho | [@tammiecodes](https://github.com/tammiecodes) | Data labeling and data preprocessing |
+| Subah Rahman | [@subahr2](https://github.com/subahr2) | Presentation creation and documentation |
+| Coral Fragoso Herrera | [@coralfragoso](https://github.com/coralfragoso) | Data exploration, visualization, and project coordination |
+| John Jahn | [@jjahn-source](https://github.com/jjahn-source) | Codebook creation and data interpretation |
 
 ---
 
@@ -23,7 +23,7 @@ Break Through Tech AI Studio — Fall 2026
 - Narrowed an original dataset of 200,972 reviews across 73 mental health apps to 18,801 reviews across 9 AI/chatbot-relevant applications.
 - Created a risk-theme annotation codebook and manually labeled 500 reviews for supervised machine learning.
 - Achieved a macro F1 score of 0.352 and an accuracy of 86% using tuned Logistic Regression, improving macro F1 by approximately 47.3% compared to untuned Logistic Regression.
-- Identified limitations related to class imbalance, annotation consistency, and minority-class recognition that can inform future research and responsible AI development.
+- Identified challenges related to class imbalance, annotation consistency, and minority-class recognition that can inform future research and responsible AI development.
 
 ---
 
@@ -32,18 +32,26 @@ Break Through Tech AI Studio — Fall 2026
 ### Requirements
 
 - Python 3
-- Jupyter Notebook or Google Colab
 - Git
+- Git Large File Storage (Git LFS)
+- Jupyter Notebook or Google Colab
 - pandas
 - NumPy
 - scikit-learn
 - matplotlib
+- SciPy
+- joblib
+- iterative-stratification
 
 ### 1. Clone the Repository
 
+This repository uses Git Large File Storage (Git LFS) to store CSV datasets. Install [Git LFS](https://git-lfs.com/) before cloning the repository to ensure that the datasets are downloaded correctly.
+
 ```bash
+git lfs install
 git clone https://github.com/Break-Through-Tech/Cornell-1B-ai-companion-risk-radar.git
 cd Cornell-1B-ai-companion-risk-radar
+git lfs pull
 ```
 
 ### 2. Set Up the Environment
@@ -54,15 +62,13 @@ Create a virtual environment:
 python -m venv venv
 ```
 
-Activate the environment:
-
-Windows:
+Activate the virtual environment on Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-macOS/Linux:
+For macOS or Linux:
 
 ```bash
 source venv/bin/activate
@@ -70,43 +76,87 @@ source venv/bin/activate
 
 ### 3. Install Dependencies
 
+Install the libraries required to run the project:
+
 ```bash
-pip install pandas numpy scikit-learn matplotlib notebook
+pip install pandas numpy scikit-learn matplotlib scipy joblib iterative-stratification notebook
 ```
 
-### 4. Access the Dataset
+### 4. Access the Datasets
 
-The original Mental Health App Reviews Dataset (MHARD) is publicly available through the Sensify Lab GitHub repository:
+The original Mental Health App Reviews Dataset (MHARD) is available in:
 
-https://github.com/Sensify-Lab/MHARD
+```text
+data/original_data/MHARD_dataset.csv
+```
 
-Download `MHARD_dataset.csv` if needed and place it in the `data/` directory.
+The final manually labeled dataset used for model training and evaluation is available in:
 
-The project's processed and labeled datasets should be accessed through the repository's `data/` directory.
+```text
+data/labeled_500_data.csv
+```
+
+Additional datasets, annotation samples, and labeling documentation are located in the `data/` directory.
+
+The original dataset can also be accessed through the [Sensify Lab MHARD repository](https://github.com/Sensify-Lab/MHARD).
+
+For additional information about the datasets, refer to [Dataset.md](data/Dataset.md).
 
 ### 5. Run the Notebooks
 
-Launch Jupyter Notebook:
+From the root directory of the repository, launch Jupyter Notebook:
 
 ```bash
 jupyter notebook
 ```
 
-Navigate to the `notebooks/` directory and execute the notebooks in the following workflow order:
+Navigate to the `notebooks/` directory.
 
-1. Data exploration and preprocessing
-2. Data annotation and label preparation
-3. Feature extraction and model training
-4. Model evaluation and hyperparameter tuning
+The notebooks are organized according to the following workflow:
 
-Alternatively, open the notebooks using Google Colab and run the cells in order. Ensure that the dataset paths match the location of the downloaded files.
+1. `data_exploration.ipynb` — Explore and preprocess the original dataset.
+2. `sampling.ipynb` — Generate review samples for manual annotation.
+3. `preliminary_modeling.ipynb` — Train, compare, evaluate, and tune classification models.
+4. `baseline_tfidf_logreg_updated.ipynb` — Explore an additional TF-IDF and Logistic Regression modeling approach.
+
+To reproduce the model comparison presented in our final presentation, use `preliminary_modeling.ipynb` with `data/labeled_500_data.csv`.
+
+Some notebooks contain dataset paths specific to their original development environments. Update these paths as needed before running the notebooks.
+
+For example, when running the modeling notebook from the `notebooks/` directory, the labeled dataset can be loaded using:
+
+```python
+df = pd.read_csv('../data/labeled_500_data.csv')
+```
+
+The original MHARD dataset can be loaded using:
+
+```python
+df = pd.read_csv('../data/original_data/MHARD_dataset.csv')
+```
+
+Alternatively, the notebooks can be opened using Google Colab. Upload the required datasets or mount Google Drive and adjust the dataset paths accordingly.
 
 ### Repository Structure
 
 ```text
 Cornell-1B-ai-companion-risk-radar/
 ├── data/
+│   ├── additional_data/
+│   ├── cohens_kappa_data/
+│   ├── data_unused/
+│   ├── original_data/
+│   │   ├── MHARD_dataset.csv
+│   │   └── MHARD_dataset_sample.csv
+│   ├── labeled_500_data.csv
+│   ├── Data_Cleaning_Rules_Cornell_1B.pdf
+│   └── Dataset.md
 ├── notebooks/
+│   ├── data_exploration.ipynb
+│   ├── sampling.ipynb
+│   ├── preliminary_modeling.ipynb
+│   ├── baseline_tfidf_logreg_updated.ipynb
+│   └── label_distribution.png
 ├── CODEBOOK.md
 ├── Challenge-Project-Overview.md
 ├── Getting-Started-for-Fellows.md
@@ -122,28 +172,28 @@ Cornell-1B-ai-companion-risk-radar/
 
 AI Companion Risk Radar was developed as part of the Fall 2026 Break Through Tech AI Studio program in collaboration with Cornell University's Jeb E. Brooks School of Public Policy.
 
-Our project uses natural language processing and supervised machine learning to identify potential risk themes in mental health app reviews. As AI companions become increasingly accessible for emotional support, understanding how users interact with these applications is important for promoting user safety and responsible AI development.
+Our project uses natural language processing and machine learning to identify potential risk themes in mental health app reviews, providing insights that support safer and more responsible AI development.
 
-Traditional star ratings may not fully capture the experiences and concerns expressed by users. By analyzing the content of public app reviews, our project explores whether machine learning can identify recurring risk themes that may otherwise go unnoticed.
+As AI companions become increasingly accessible for emotional support, understanding how users interact with these applications is important for promoting user safety. Traditional star ratings may not fully capture the experiences and concerns expressed by users. By analyzing the content of public app reviews, our project explores whether machine learning can identify recurring risk themes that may otherwise go unnoticed.
 
 ### Project Objectives
 
-- Identify recurring risk themes in mental health app reviews.
+- Identify recurring risk themes in mental health app reviews that may not be captured through traditional evaluation methods.
 - Develop a machine learning model capable of classifying user-reported risk themes.
 - Provide meaningful and interpretable insights to support user safety and responsible AI development.
 
-### Business and Societal Impact
+### Business Impact
 
-Our project has potential applications for mental health app developers, trust and safety teams, researchers, and policymakers.
+Our project has potential applications for mental health app developers, product teams, trust and safety teams, researchers, and policymakers.
 
-Automated review classification could help organizations:
+Automated risk-theme classification could help organizations:
 
 - Identify potential safety concerns and areas for improvement through user feedback.
-- Reduce the time and effort required to manually review large volumes of reviews.
-- Prioritize recurring concerns for further investigation.
-- Make more informed decisions regarding responsible AI development and user safety.
+- Reduce the time and effort required to manually review large volumes of user reviews.
+- Identify recurring concerns that may require further investigation.
+- Make more informed decisions regarding product improvements, user safety, and responsible AI development.
 
-The project focuses on identifying patterns in user-reported experiences. It is not intended to diagnose users, evaluate clinical effectiveness, or establish that an AI application caused a particular mental health outcome.
+Our project focuses on identifying patterns in user-reported experiences. It is not intended to diagnose users, evaluate clinical effectiveness, or establish that an AI application caused a particular mental health outcome.
 
 ---
 
@@ -151,12 +201,14 @@ The project focuses on identifying patterns in user-reported experiences. It is 
 
 ### Dataset Overview
 
-Our primary dataset was the Mental Health App Reviews Dataset (MHARD), collected by Sensify Lab.
+Our primary dataset was the Mental Health App Reviews Dataset (MHARD), collected by Sensify Lab. The dataset contains publicly available Google Play Store reviews from mental health applications, along with associated metadata.
 
 | Attribute | Description |
 |---|---|
+| Dataset | Mental Health App Reviews Dataset (MHARD) |
 | Source | Google Play Store |
 | Format | CSV |
+| Original dataset size | Approximately 75.7 MB |
 | Original review count | 200,972 |
 | Original application count | 73 |
 | Date range | 2011–2023 |
@@ -165,85 +217,139 @@ Our primary dataset was the Mental Health App Reviews Dataset (MHARD), collected
 | Manually labeled reviews | 500 |
 | Classification categories | 5 |
 
-The dataset contains publicly available user reviews from mental health applications, along with associated metadata.
-
 The primary fields retained for our analysis were:
 
-- Review text
-- Application name
-- Star rating
-- Review date
-- Number of likes
+| Feature | Description |
+|---|---|
+| Review text | Written feedback provided by users |
+| App name | Name of the mental health application |
+| Rating | User rating from 1 to 5 stars |
+| Date | Date the review was posted |
+| Likes | Number of likes received by the review |
 
 ### Data Cleaning and Preprocessing
 
 Before training our models, we explored and prepared the dataset to ensure that the reviews were relevant to our project objectives.
 
-- Identified 6,189 duplicate app and review-text combinations.
-- Identified 21 empty reviews.
-- Removed duplicate and empty reviews when constructing our project subset.
-- Filtered the dataset to focus on applications that included conversational AI or chatbot functionality.
-- Retained review text and relevant metadata for analysis.
-- Prepared a manually labeled subset for supervised machine learning.
+Our preprocessing approach included:
 
-Applications without conversational AI or chatbot functionality, such as standalone meditation, mood-tracking, and therapist-matching applications, were excluded.
+- Inspecting the dataset for missing values and duplicate reviews.
+- Identifying 6,189 duplicate app and review-text combinations.
+- Identifying 21 empty reviews.
+- Removing duplicate and empty reviews when constructing the project subset.
+- Filtering the dataset to focus on applications with conversational AI or chatbot functionality.
+- Retaining review text and relevant metadata for analysis.
+- Preserving meaningful language associated with the target risk themes.
+- Preparing a subset of reviews for manual annotation and supervised machine learning.
+
+Additional data cleaning guidelines are available in the [Data Cleaning Rules](data/Data_Cleaning_Rules_Cornell_1B.pdf).
+
+### Defining the AI/Chatbot-Relevant Subset
+
+The original MHARD dataset contains a variety of mental health applications, including meditation apps, mood trackers, therapy platforms, and conversational AI tools.
+
+Since our project focuses on AI companions, we established inclusion and exclusion criteria to identify relevant applications.
+
+**Inclusion Criteria:**
+
+- Applications whose primary feature is a conversational AI or chatbot companion.
+- Mental health applications that include AI-powered conversational features.
+
+**Exclusion Criteria:**
+
+- Meditation applications without chatbot functionality.
+- Mood-tracking applications without chatbot functionality.
+- Therapist-matching applications without chatbot functionality.
+
+After filtering and cleaning the dataset, we retained 18,801 reviews across 9 AI/chatbot-relevant applications.
 
 ### Exploratory Data Analysis
 
-Our initial exploration revealed that the original dataset was heavily skewed toward positive ratings. Approximately 60% of reviews received five stars, and the median review length was 23 words.
+Our initial exploratory data analysis focused on understanding the distribution of ratings, review lengths, applications, and potential data quality issues.
 
-This highlighted the importance of examining review content rather than relying exclusively on numerical ratings.
+We found that:
+
+- Approximately 60% of the original reviews received five-star ratings.
+- The median review length was 23 words.
+- The number of reviews varied considerably across applications.
+- The original dataset did not contain predefined labels for our target risk themes.
+
+These findings highlighted the importance of analyzing review content rather than relying exclusively on numerical ratings.
 
 #### Figure 1: Original Review Rating Distribution
 
 ![Review Rating Distribution](images/rating_distribution.png)
 
-The distribution shows that five-star reviews make up the majority of the original dataset. While ratings provide a general indication of user satisfaction, they do not necessarily communicate specific behavioral or safety-related concerns.
+| Rating | Percentage of Reviews |
+|---|---:|
+| 1 star | 17% |
+| 2 stars | 4% |
+| 3 stars | 6% |
+| 4 stars | 13% |
+| 5 stars | 60% |
+
+The original dataset was heavily skewed toward positive ratings. While star ratings provide a general indication of user satisfaction, they may not capture specific behavioral or safety-related concerns expressed within the reviews.
 
 #### Figure 2: Reviews Across Selected Applications
 
 ![Reviews per Selected App](images/reviews_per_app.png)
 
-After filtering the original dataset, 18,801 reviews across 9 AI/chatbot-relevant applications remained. Review counts varied between applications, meaning that some applications were more heavily represented than others.
+The distribution of reviews across the nine selected applications shows that some applications were more heavily represented than others.
+
+This uneven representation is important to consider because the model may learn patterns that are more common in applications with larger numbers of reviews.
 
 ### Risk-Theme Annotation
 
 Since the original dataset did not contain labels for our target risk themes, we developed an annotation codebook to establish consistent classification criteria.
 
-| Category | Label | Description |
-|---|---|---|
-| Dependence | `depend` | Reliance on the application, difficulty reducing use, or a perceived need to continue using it. |
-| Attachment | `attach` | An emotional bond, affection, or perceived relationship with the application. |
-| Isolation / Displacement | `isolate` | Replacement of or preference over human interaction and support. |
-| Crisis-Response Frustration | `crisis` | Dissatisfaction with how the application handles crisis, safety, or referral situations. |
-| Other / None | `none` | No clear indication of one of the four target risk themes. |
+We focused on four main risk themes and an additional category for reviews that did not clearly fit any of the target themes.
 
-Additional annotation guidelines can be found in [CODEBOOK.md](CODEBOOK.md).
+| Risk Theme | Label | Description |
+|---|---|---|
+| Dependence | `depend` | Reliance on the application, difficulty reducing use, or feeling a need to continue using it |
+| Attachment | `attach` | An emotional bond, affection, or perceived relationship with the application |
+| Isolation / Displacement | `isolate` | Replacing or preferring the application over human interaction and support |
+| Crisis-Response Frustration | `crisis` | Problems with how the application handles crisis, safety, or referral situations |
+| Other / None | `none` | No clear indication of one of the four target risk themes |
+
+The full annotation guidelines can be found in our [Risk-Theme Codebook](CODEBOOK.md).
 
 ### Manual Labeling and Inter-Rater Agreement
 
-To improve consistency in the annotation process, we conducted a pilot labeling exercise and evaluated agreement between two independent labelers.
+To prepare the dataset for supervised machine learning, we manually labeled reviews according to the established codebook.
 
-- Initially labeled 100 reviews and discussed ambiguous examples to refine the codebook.
-- Independently double-coded 100 reviews.
-- Achieved a raw agreement of 65%.
-- Obtained a Cohen's kappa score of 0.32, indicating fair agreement beyond chance.
-- Resolved disagreements by retaining the primary labeler's assigned label.
-- Produced a final dataset of 500 manually labeled reviews.
+Our annotation process included:
 
-The agreement results highlighted the subjective nature of interpreting user-reported experiences, particularly when reviews contained overlapping or ambiguous risk themes.
+1. Labeling an initial pilot sample of 100 reviews.
+2. Discussing ambiguous examples and refining the codebook.
+3. Having two labelers independently label 100 reviews.
+4. Measuring inter-rater agreement using Cohen's kappa and raw agreement.
+5. Resolving disagreements by retaining the primary labeler's assigned label.
+6. Preparing a final dataset of 500 manually labeled reviews.
+
+| Annotation Metric | Result |
+|---|---:|
+| Pilot sample | 100 reviews |
+| Independently double-coded sample | 100 reviews |
+| Raw agreement | 65% |
+| Cohen's kappa | 0.32 |
+| Final labeled dataset | 500 reviews |
+
+A Cohen's kappa score of 0.32 indicates fair agreement beyond chance. This highlighted the difficulty of consistently interpreting reviews involving subjective or overlapping risk themes.
 
 ### Class Distribution
 
-Of the 500 manually labeled reviews:
+Of the 500 manually labeled reviews, 440 were assigned to the `none` category, while only 60 belonged to the four target risk categories combined.
 
 | Classification | Review Count | Percentage |
 |---|---:|---:|
 | Other / None | 440 | 88% |
 | Four target risk themes combined | 60 | 12% |
-| Total | 500 | 100% |
+| **Total** | **500** | **100%** |
 
-![Label Distribution](images/label_distribution.png)
+#### Figure 3: Distribution of Manually Labeled Reviews
+
+![Label Distribution](notebooks/label_distribution.png)
 
 The significant class imbalance became one of the primary challenges during model development. With relatively few examples of the four target risk categories, the models had limited opportunities to learn patterns associated with those themes.
 
@@ -253,32 +359,49 @@ The significant class imbalance became one of the primary challenges during mode
 
 ### Technical Approach
 
-We approached the project as a supervised, single-label, multiclass text classification problem.
+We approached this project as a supervised, single-label, multiclass text classification problem.
 
 Each review was assigned one of five classification labels based on the risk-theme codebook.
 
 Our machine learning pipeline consisted of:
 
-1. Preparing manually labeled review text.
-2. Transforming text into numerical features using TF-IDF.
-3. Training and comparing classification models.
-4. Evaluating model performance using accuracy, macro F1, and confusion matrices.
-5. Performing hyperparameter tuning and error analysis.
+1. Preparing the manually labeled review text.
+2. Transforming review text into numerical features using TF-IDF.
+3. Splitting the labeled dataset into training and testing sets.
+4. Training and comparing classification models.
+5. Evaluating model performance using accuracy, macro F1, and confusion matrices.
+6. Performing hyperparameter tuning and error analysis.
+
+### Machine Learning Pipeline
+
+```mermaid
+flowchart TD
+    A[500 Manually Labeled Reviews] --> B[Training and Testing Split]
+    B --> C[TF-IDF Feature Extraction]
+    C --> D[Majority Baseline]
+    C --> E[Logistic Regression]
+    C --> F[Linear SVM]
+    D --> G[Model Evaluation]
+    E --> G
+    F --> G
+    G --> H[Logistic Regression Hyperparameter Tuning]
+    H --> I[Final Evaluation and Error Analysis]
+```
 
 ### Feature Extraction
 
-We used Term Frequency-Inverse Document Frequency (TF-IDF) to transform review text into numerical representations that could be processed by machine learning models.
+We used Term Frequency-Inverse Document Frequency (TF-IDF) to transform review text into numerical features that could be processed by machine learning models.
 
-TF-IDF assigns weights to words based on their frequency within individual reviews and their frequency across the overall dataset.
+TF-IDF assigns weights to words based on their frequency within an individual review and their frequency across the overall dataset. Words that occur frequently within a review but are less common throughout the dataset generally receive greater importance.
 
 We experimented with:
 
-- Unigrams: individual words.
-- Bigrams: sequences of two consecutive words.
+- **Unigrams:** Individual words.
+- **Bigrams:** Sequences of two consecutive words.
 
-Including bigrams allowed us to explore whether short phrases provided useful information beyond individual words.
+Testing bigrams allowed us to explore whether short phrases provided useful information beyond individual words.
 
-TF-IDF was selected because it provides an efficient and interpretable representation of text, making it suitable for traditional machine learning models and a relatively small labeled dataset.
+TF-IDF was selected because it provides an efficient and interpretable representation of text, making it suitable for traditional machine learning models and our relatively small labeled dataset.
 
 ### Models Tested
 
@@ -286,25 +409,25 @@ TF-IDF was selected because it provides an efficient and interpretable represent
 
 The majority baseline predicts every review as belonging to the most common category, `none`.
 
-This model was used as a reference point to determine whether our trained models provided meaningful improvements beyond predicting the majority class.
+This model was used as a reference point to determine whether our trained models provided meaningful improvements beyond simply predicting the majority class.
 
 #### Logistic Regression
 
 Logistic Regression learns associations between numerical text features and classification categories.
 
-We selected Logistic Regression because it is computationally efficient, interpretable, and commonly used for text classification. Its coefficients also allow us to explore which words are associated with particular risk themes.
+We selected Logistic Regression because it is computationally efficient, interpretable, and commonly used for text classification. Its learned coefficients also allow us to examine which words are associated with particular risk themes.
 
 #### Linear Support Vector Machine (SVM)
 
 Linear SVM identifies decision boundaries that separate reviews into different classification categories.
 
-It was selected as a comparison model because linear SVMs are well suited to high-dimensional, sparse text features such as those produced by TF-IDF.
+We selected Linear SVM as a comparison model because it is well suited to high-dimensional, sparse text features, such as those produced by TF-IDF.
 
 #### Tuned Logistic Regression
 
-We used GridSearchCV with three-fold cross-validation to explore different Logistic Regression settings and improve classification performance.
+After evaluating the initial models, we used GridSearchCV with stratified three-fold cross-validation to explore different Logistic Regression configurations.
 
-The primary objective of tuning was to improve macro F1 rather than simply maximize overall accuracy.
+The primary objective of hyperparameter tuning was to improve macro F1 rather than simply maximize overall accuracy.
 
 ### Training and Evaluation
 
@@ -317,58 +440,95 @@ The primary objective of tuning was to improve macro F1 rather than simply maxim
 | Feature extraction | TF-IDF |
 | Features tested | Unigrams and bigrams |
 | Hyperparameter tuning | GridSearchCV |
-| Cross-validation | 3-fold |
+| Cross-validation | Stratified 3-fold |
 | Primary evaluation metric | Macro F1 |
+
+### Hyperparameter Tuning
+
+We used GridSearchCV to evaluate different combinations of Logistic Regression and TF-IDF parameters.
+
+Hyperparameter selection was performed using the training dataset, with macro F1 as the scoring metric.
+
+| Hyperparameter | Values Tested | Selected Value |
+|---|---|---|
+| Regularization parameter (`C`) | 0.1, 1, 10 | 1 |
+| Maximum TF-IDF features | 2,000, 3,000 | 2,000 |
+| N-gram range | (1,1), (1,2) | (1,1) |
+
+Additional configurations included:
+
+- Balanced class weights to address class imbalance.
+- English stop-word removal during feature extraction.
+- A maximum of 2,000 iterations for Logistic Regression.
+- A random state of 42 for stratified cross-validation.
+
+The selected configuration achieved a cross-validation macro F1 score of approximately 0.224 and a test macro F1 score of 0.352.
+
+Hyperparameter tuning improved test macro F1 from 0.239 to 0.352.
 
 ### Evaluation Metrics
 
 We used the following metrics to evaluate model performance:
 
-- **Accuracy:** The proportion of reviews that were correctly classified.
-- **Precision:** The proportion of predicted instances of a category that were correct.
-- **Recall:** The proportion of actual instances of a category that were successfully identified.
-- **Macro F1:** The average F1 score across all five categories, giving each category equal importance.
-- **Confusion Matrix:** A visualization of correct predictions and misclassifications across categories.
+| Metric | Description |
+|---|---|
+| Accuracy | Proportion of reviews that were correctly classified |
+| Precision | Proportion of predicted instances of a category that were correct |
+| Recall | Proportion of actual instances of a category that were successfully identified |
+| F1 Score | Harmonic mean of precision and recall |
+| Macro F1 | Average F1 score across all categories, giving each category equal importance |
+| Confusion Matrix | Visualization of correct predictions and misclassifications across categories |
 
 Macro F1 was selected as our primary evaluation metric because of the significant class imbalance within the labeled dataset.
 
-A model could achieve high accuracy by predicting most reviews as `none` while failing to identify the risk themes that are central to our project.
+A model could achieve high accuracy by predicting most reviews as `none` while failing to identify the risk themes that are central to our project. Macro F1 provides a better understanding of how the model performs across both common and uncommon categories.
 
 ---
 
 ## 💻 Code Highlights
 
-The project uses Python and scikit-learn to implement the data preparation, modeling, and evaluation pipeline.
+### Key Files and Notebooks
 
-| File or Directory | Description |
+| File | Description |
 |---|---|
-| `data/` | Contains datasets used throughout data preparation and model development. |
-| `notebooks/` | Contains Jupyter notebooks for exploratory data analysis, preprocessing, modeling, and evaluation. |
-| `CODEBOOK.md` | Defines the risk-theme categories and annotation guidelines used during manual labeling. |
-| `Challenge-Project-Overview.md` | Documents the original challenge, project objectives, milestones, and success criteria. |
-| `requirements.txt` | Intended to document the Python dependencies required to run the project. |
-| `README.md` | Provides project documentation, setup instructions, methodology, and findings. |
+| [`data_exploration.ipynb`](notebooks/data_exploration.ipynb) | Explores dataset characteristics, identifies duplicate and missing reviews, filters relevant applications, and prepares data for labeling |
+| [`sampling.ipynb`](notebooks/sampling.ipynb) | Generates review samples for manual annotation and prepares labeled data for model development |
+| [`preliminary_modeling.ipynb`](notebooks/preliminary_modeling.ipynb) | Calculates annotation agreement, trains classification models, evaluates performance, performs hyperparameter tuning, and analyzes misclassified reviews |
+| [`baseline_tfidf_logreg_updated.ipynb`](notebooks/baseline_tfidf_logreg_updated.ipynb) | Explores an additional TF-IDF and Logistic Regression modeling approach |
+| [`labeled_500_data.csv`](data/labeled_500_data.csv) | Contains the final 500 manually labeled reviews used for model development |
+| [`cohens_kappa_data/`](data/cohens_kappa_data/) | Contains independently labeled datasets used to measure inter-rater agreement |
+| [`CODEBOOK.md`](CODEBOOK.md) | Documents risk-theme definitions and annotation guidelines |
+| [`Dataset.md`](data/Dataset.md) | Documents the primary and supplementary datasets |
+| [`Challenge-Project-Overview.md`](Challenge-Project-Overview.md) | Documents the original project objectives, milestones, and success criteria |
 
 ### Key Libraries and Functions
 
 | Library or Function | Purpose |
 |---|---|
-| `pandas` | Loading, filtering, cleaning, and analyzing review data. |
-| `NumPy` | Numerical operations and data manipulation. |
-| `TfidfVectorizer` | Transforming review text into numerical TF-IDF features. |
-| `train_test_split` | Separating labeled reviews into training and testing datasets. |
-| `LogisticRegression` | Training an interpretable text classification model. |
-| `LinearSVC` | Training a linear support vector classifier. |
-| `GridSearchCV` | Exploring hyperparameter configurations through cross-validation. |
-| `classification_report` | Evaluating precision, recall, and F1 scores. |
-| `confusion_matrix` | Analyzing correct predictions and misclassifications. |
-| `matplotlib` | Visualizing data distributions and model performance. |
+| `pandas` | Loading, filtering, cleaning, and analyzing review data |
+| `NumPy` | Numerical operations and data manipulation |
+| `pd.read_csv()` | Loading CSV datasets |
+| `sample()` | Selecting review samples for annotation |
+| `cohen_kappa_score()` | Measuring agreement between independent labelers |
+| `TfidfVectorizer()` | Transforming review text into numerical TF-IDF features |
+| `train_test_split()` | Separating labeled reviews into training and testing datasets |
+| `DummyClassifier()` | Establishing the majority-class baseline |
+| `LogisticRegression()` | Training an interpretable text classification model |
+| `LinearSVC()` | Training a linear support vector classifier |
+| `Pipeline()` | Combining feature extraction and model training |
+| `GridSearchCV()` | Evaluating hyperparameter combinations |
+| `StratifiedKFold()` | Maintaining class representation during cross-validation |
+| `classification_report()` | Reporting precision, recall, and F1 scores |
+| `confusion_matrix()` | Analyzing correct predictions and classification errors |
+| `matplotlib` | Visualizing data distributions and model performance |
 
 ---
 
 ## 📈 Results & Key Findings
 
 ### Model Performance Comparison
+
+We evaluated four model configurations to determine which approach was most effective at identifying user-reported risk themes.
 
 | Model | Accuracy | Macro F1 |
 |---|---:|---:|
@@ -383,7 +543,7 @@ Although the majority baseline achieved the highest accuracy, it failed to ident
 
 This demonstrated why macro F1 was a more meaningful measure of performance for our classification problem.
 
-### Macro F1 Comparison
+### Model Comparison
 
 ![Model Performance Comparison](images/model_comparison.png)
 
@@ -391,13 +551,15 @@ Hyperparameter tuning improved Logistic Regression's macro F1 score from 0.239 t
 
 Compared to the majority baseline, tuned Logistic Regression improved macro F1 by approximately 88.2%.
 
+While the improvement demonstrates the value of model tuning, the overall macro F1 score indicates that the model still has significant room for improvement.
+
 ### Confusion Matrix
 
 ![Tuned Logistic Regression Confusion Matrix](images/confusion_matrix.png)
 
-The following confusion matrix summarizes the performance of our tuned Logistic Regression model on the 100-review test set.
+The following confusion matrix summarizes the performance of our tuned Logistic Regression model on the 100-review test dataset.
 
-Rows represent actual labels, and columns represent predicted labels.
+Rows represent actual labels, while columns represent predicted labels.
 
 | Actual / Predicted | Attach | Crisis | Depend | Isolate | None |
 |---|---:|---:|---:|---:|---:|
@@ -406,6 +568,22 @@ Rows represent actual labels, and columns represent predicted labels.
 | Depend | 0 | 0 | 1 | 0 | 1 |
 | Isolate | 1 | 0 | 0 | 0 | 2 |
 | None | 4 | 0 | 1 | 0 | 83 |
+
+### Per-Class Performance
+
+The following metrics are calculated from the tuned Logistic Regression confusion matrix.
+
+| Risk Theme | Precision | Recall | F1 Score | Test Samples |
+|---|---:|---:|---:|---:|
+| Attachment | 0.286 | 0.400 | 0.333 | 5 |
+| Crisis-Response Frustration | 0.000 | 0.000 | 0.000 | 2 |
+| Dependence | 0.500 | 0.500 | 0.500 | 2 |
+| Isolation / Displacement | 0.000 | 0.000 | 0.000 | 3 |
+| Other / None | 0.912 | 0.943 | 0.927 | 88 |
+
+The model performed considerably better on the majority class than on the four target risk categories.
+
+The small number of test samples for the minority categories should also be considered when interpreting these results.
 
 ### Key Findings
 
@@ -418,22 +596,37 @@ Rows represent actual labels, and columns represent predicted labels.
 
 ### Feature Analysis
 
-Feature analysis allowed us to explore words that the model associated with different risk themes.
-
-For example:
+Feature analysis allowed us to examine words that the model associated with different risk themes.
 
 | Risk Theme | Example Associated Words |
 |---|---|
 | Attachment | love, grateful |
 | Isolation / Displacement | real, friend |
 
-These associations suggest that the model learned some meaningful linguistic patterns. However, individual words do not necessarily indicate the presence of a risk theme without additional context.
+These associations suggest that the model learned some meaningful linguistic patterns from the labeled reviews.
+
+However, individual words do not necessarily indicate the presence of a risk theme. The surrounding context is important when interpreting user experiences.
+
+### Additional Experiment: Removing Application Names
+
+To investigate whether the model relied on application-specific names when making predictions, we removed app names from review text and retrained Logistic Regression using the same training and testing split.
+
+| Metric | Original Model | Without App Names |
+|---|---:|---:|
+| Accuracy | 0.830 | 0.820 |
+| Macro Precision | 0.224 | 0.220 |
+| Macro Recall | 0.264 | 0.262 |
+| Macro F1 | 0.239 | 0.234 |
+
+Removing application names resulted in a small decrease in performance.
+
+This suggests that application names were not the sole source of predictive information. However, further testing would be necessary to determine whether the model can generalize to applications that were not represented in the training dataset.
 
 ### Overall Takeaway
 
 Mental health app reviews contain patterns that machine learning can learn to recognize. However, our current model is not reliable enough to independently identify all potential behavioral risks.
 
-The results demonstrate the potential of automated risk-theme classification while highlighting the need for larger labeled datasets, more consistent annotations, and improved contextual understanding.
+Our results demonstrate the potential of automated risk-theme classification while highlighting the need for larger labeled datasets, more consistent annotations, and improved contextual understanding.
 
 ---
 
@@ -441,11 +634,13 @@ The results demonstrate the potential of automated risk-theme classification whi
 
 ### What Worked
 
-TF-IDF provided an efficient way to transform unstructured review text into features suitable for traditional machine learning models.
+TF-IDF provided an efficient way to transform unstructured review text into numerical features suitable for traditional machine learning models.
 
 Logistic Regression provided an interpretable starting point that allowed us to evaluate model performance and examine relationships between words and risk categories.
 
-Hyperparameter tuning improved macro F1, demonstrating that optimization based on an appropriate evaluation metric can produce better results for imbalanced classification problems.
+Hyperparameter tuning improved macro F1 from 0.239 to 0.352, demonstrating that selecting an appropriate evaluation metric can help improve performance on imbalanced classification problems.
+
+Developing an annotation codebook also helped establish a shared understanding of the risk themes and provided guidelines for preparing the labeled dataset.
 
 ### What Did Not Work
 
@@ -455,44 +650,55 @@ Although overall accuracy was relatively high, much of this performance resulted
 
 Our inter-rater agreement results also showed that some reviews were difficult to classify consistently, even with an established annotation codebook.
 
+Additionally, some reviews contained overlapping risk themes, making it difficult to assign a single classification label.
+
 ### Limitations
 
 - **Limited labeled data:** Only 500 of the 18,801 filtered reviews were manually labeled.
 - **Class imbalance:** Only 60 labeled reviews represented the four target risk themes combined.
-- **Annotation subjectivity:** Cohen's kappa of 0.32 indicates that labeling consistency could be improved.
+- **Annotation subjectivity:** A Cohen's kappa score of 0.32 indicates that labeling consistency could be improved.
+- **Disagreement resolution:** Retaining the primary labeler's assigned label may introduce individual interpretation bias.
 - **Single-label classification:** Reviews may contain multiple overlapping risk themes, but our current approach assigns only one label per review.
 - **Limited contextual understanding:** TF-IDF cannot fully capture nuanced language, sarcasm, or complex emotional experiences.
 - **Dataset representativeness:** Public Google Play reviews may not represent the experiences of all mental health app users.
-- **Historical data:** The original dataset covers reviews from 2011 to 2023 and may not reflect newer developments in generative AI companions.
+- **Uneven application representation:** Some applications contribute considerably more reviews than others.
+- **Historical data:** The original dataset covers reviews from 2011 to 2023 and may not reflect more recent developments in generative AI companions.
 
-### Responsible AI Considerations
+### Responsible AI and Fairness Considerations
 
 Given the sensitive nature of mental health, false negatives and false positives both have important implications.
 
-Missing a genuine risk-related review could prevent a potential concern from receiving further attention. Incorrectly labeling a review could also lead to unnecessary or misleading conclusions.
+Missing a genuine risk-related review could prevent a potential concern from receiving further attention. Incorrectly labeling a review could also lead to misleading conclusions about a user's experience or an application.
 
-The current model should be treated as an exploratory research tool rather than an independent safety monitoring or clinical assessment system.
+Our evaluation focused on performance differences across classification categories. Demographic fairness was not evaluated, and our results do not establish that the model performs equally across different user populations.
 
-Our evaluation focused on performance across risk categories. It does not establish demographic fairness or clinical validity.
+The current model should be treated as an exploratory research tool rather than an independent safety monitoring, crisis detection, or clinical assessment system.
+
+Human review would be necessary before using model predictions to make decisions related to user safety.
 
 ### What We Learned
 
 Throughout this project, we gained practical experience in:
 
-- Designing annotation guidelines and measuring inter-rater agreement.
+- Exploring and preprocessing real-world datasets.
+- Designing an annotation codebook and measuring inter-rater agreement.
 - Preparing unstructured text for supervised machine learning.
-- Implementing NLP techniques using scikit-learn.
-- Selecting evaluation metrics appropriate for imbalanced datasets.
-- Performing model comparison, hyperparameter tuning, and error analysis.
-- Communicating technical findings and limitations to non-technical stakeholders.
+- Implementing NLP techniques using Python and scikit-learn.
+- Selecting appropriate evaluation metrics for imbalanced datasets.
+- Comparing machine learning models and performing hyperparameter tuning.
+- Interpreting confusion matrices and identifying classification errors.
+- Collaborating within a technical team and communicating findings to non-technical stakeholders.
+- Recognizing the limitations and ethical considerations of AI applications involving sensitive topics.
 
 One of our most important takeaways was that high accuracy does not necessarily indicate that a model is effective at solving its intended problem.
+
+In our case, the majority baseline achieved 88% accuracy without identifying any of the target risk themes. This highlighted the importance of considering the project objectives when selecting evaluation metrics.
 
 ---
 
 ## 🚀 Next Steps
 
-With additional time and resources, we would explore the following improvements:
+With additional time and resources, we would explore the following improvements.
 
 ### Expand the Labeled Dataset
 
@@ -500,11 +706,13 @@ Manually label more reviews, particularly those belonging to underrepresented ri
 
 A larger and more diverse training dataset could improve the model's ability to recognize less common patterns.
 
+Additional sampling strategies could also help identify more examples of the target risk themes for annotation.
+
 ### Improve Annotation Consistency
 
 Refine the annotation codebook, introduce additional examples for ambiguous cases, and incorporate consensus-based disagreement resolution.
 
-This could improve inter-rater agreement and the overall quality of the training labels.
+Having multiple team members review difficult examples could improve inter-rater agreement and the overall quality of the training labels.
 
 ### Implement Multi-Label Classification
 
@@ -518,11 +726,19 @@ Evaluate more advanced language models, such as fine-tuned BERT, against our exi
 
 Context-aware models may be better suited to interpreting nuanced language and relationships between words.
 
+### Evaluate Model Generalizability
+
+Test model performance on reviews from applications that were not included in the training dataset.
+
+This would help determine whether the model learns generalizable patterns associated with risk themes or patterns specific to individual applications.
+
 ### Explore Temporal Risk Trends
 
 Develop or expand a dashboard to visualize risk themes across applications and over time.
 
 Future research could also compare AI/chatbot-relevant applications with non-AI mental health applications to better understand differences in user-reported experiences.
+
+A dashboard could potentially support product teams, researchers, and policymakers in identifying recurring concerns and prioritizing areas for further investigation.
 
 ---
 
@@ -530,7 +746,7 @@ Future research could also compare AI/chatbot-relevant applications with non-AI 
 
 The project license is pending confirmation and approval from our Challenge Advisor.
 
-The original MHARD dataset remains subject to the terms established by its respective creators.
+The original MHARD dataset and any supplementary datasets remain subject to the terms established by their respective creators.
 
 ---
 
@@ -539,11 +755,11 @@ The original MHARD dataset remains subject to the terms established by its respe
 ### Datasets
 
 - Sensify Lab. [Mental Health App Reviews Dataset (MHARD)](https://github.com/Sensify-Lab/MHARD).
+- Aghakhani & Rezapour (2026). [AI-Mediated Mental Health Support on Reddit: Annotated Dataset of 5,126 Posts Across 47 Communities](https://zenodo.org/records/18751157). Supplementary reference dataset.
 
 ### Background Research
 
 - Wang et al. (2025). [Leveraging Large Language Models for Review Classification and Rating Estimation of Mental Health Applications](https://doi.org/10.1609/icwsm.v19i1.35916).
-
 - Cooper et al. (2026). [Framing Responsible Design of AI Mental Well-Being Support: AI as Primary Care, Nutritional Supplement, or Yoga Instructor?](https://doi.org/10.1145/3772318.3791556).
 
 ### Technical Resources
@@ -551,7 +767,10 @@ The original MHARD dataset remains subject to the terms established by its respe
 - Scikit-learn. [Working With Text Data](https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html).
 - Scikit-learn. [TF-IDF Vectorizer](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html).
 - Scikit-learn. [Logistic Regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html).
+- Scikit-learn. [Linear Support Vector Classification](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html).
 - Scikit-learn. [Model Evaluation](https://scikit-learn.org/stable/modules/model_evaluation.html).
+- Scikit-learn. [GridSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html).
+- Scikit-learn. [Cohen's Kappa Score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html).
 
 ---
 
@@ -561,7 +780,7 @@ We would like to thank Cornell University's Jeb E. Brooks School of Public Polic
 
 We are especially grateful to our Challenge Advisor, Ibrahim Yasser Fekry Emara, and our AI Studio Coach, Shaun Figueiro, for their guidance, feedback, and support throughout the development process.
 
-We would also like to thank Break Through Tech for providing the opportunity to apply our machine learning knowledge to a real-world challenge and further develop our technical, collaborative, and professional skills.
+We would also like to thank Break Through Tech for providing us with the opportunity to apply our machine learning knowledge to a real-world challenge while developing our technical, collaborative, and professional skills.
 
 ---
 
