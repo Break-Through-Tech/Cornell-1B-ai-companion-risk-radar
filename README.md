@@ -10,10 +10,10 @@ Break Through Tech AI Studio — Fall 2026
 |---|---|---|
 | David Adeleye | @floatz419 | Data cleaning, exploratory data analysis, and dataset documentation |
 | Lynda Vasquez Peláez | @lyndaregina | Model evaluation, performance analysis, and results interpretation |
-| Tammy Ho | [@tammiecodes] | Data labeling, data preprocessing |
-| Subah Rahman | [subahr2] | Presentation creation, documentation |
+| Tammy Ho | @tammiecodes | Data labeling, data preprocessing |
+| Subah Rahman | @subahr2 | Presentation creation, documentation |
 | Coral Fragoso Herrera | @coralfragoso | Data exploration, visualization, and project coordination |
-| John Jahn | [jjahn-source] | Code book creation, data interpretation |
+| John Jahn | @jjahn-source | Code book creation, data interpretation |
 
 ---
 
