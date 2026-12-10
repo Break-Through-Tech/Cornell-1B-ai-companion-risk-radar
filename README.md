@@ -8,12 +8,12 @@ Break Through Tech AI Studio — Fall 2026
 
 | Name | GitHub Handle | Contribution |
 |---|---|---|
-| David Adeleye | @floatz419 | Data collection, exploratory data analysis, and dataset documentation |
+| David Adeleye | @floatz419 | Data cleaning, exploratory data analysis, and dataset documentation |
 | Lynda Vasquez Peláez | @lyndaregina | Model evaluation, performance analysis, and results interpretation |
-| Tammy Ho | [@tammiecodes] | Data labeling |
-| Subah Rahman | [GitHub handle] | [Contribution] |
+| Tammy Ho | [@tammiecodes] | Data labeling, data preprocessing |
+| Subah Rahman | [subahr2] | Presentation creation, documentation |
 | Coral Fragoso Herrera | @coralfragoso | Data exploration, visualization, and project coordination |
-| John Jahn | [GitHub handle] | [Contribution] |
+| John Jahn | [jjahn-source] | Code book creation, data interpretation |
 
 ---
 
