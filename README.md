@@ -10,7 +10,7 @@ Break Through Tech AI Studio — Fall 2026
 |---|---|---|
 | David Adeleye | @floatz419 | Data collection, exploratory data analysis, and dataset documentation |
 | Lynda Vasquez Peláez | @lyndaregina | Model evaluation, performance analysis, and results interpretation |
-| Tammy Ho | [GitHub handle] | [Contribution] |
+| Tammy Ho | [@tammiecodez] | Data labeling |
 | Subah Rahman | [GitHub handle] | [Contribution] |
 | Coral Fragoso Herrera | @coralfragoso | Data exploration, visualization, and project coordination |
 | John Jahn | [GitHub handle] | [Contribution] |
