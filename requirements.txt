@@ -1,1 +1,8 @@
-
+pandas
+numpy
+matplotlib
+scikit-learn
+scipy
+joblib
+iterative-stratification
+notebook
